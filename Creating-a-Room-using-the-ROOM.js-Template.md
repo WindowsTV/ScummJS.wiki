@@ -16,16 +16,15 @@ Every ScummJS room follows a predictable flow:
 | **Initialization** | The engine loads your room and runs `SignalsObject.roomInitiated.dispatch()`. |
 | **Enter Script** | The `enter()` function runs after the engine receives the `roomInitiated` signal. Have your character's entry animation play here. |
 | **Handling the End of the Enter Script** | Typically, `handleEnterScriptEnded()` is called through the `AnimationFinishedSignal` on an actor that just finished their entry animation. |
-| **Exit Script** | Triggered by `exit()` plays exit animations and loads the next room. |
 | **Cleanup** | Removes old signals, actors, and animations to prevent memory leaks. |
 
 
 
-## 3. The Core Functions
+## 3. Room Functions
 
 Your room includes a handful of essential functions that define its behavior.
 
-### `enter()` - Used by the engine
+### `enter()` - _Used by the engine_
 Called when the player enters the room.  
 It sets up signals, hints, animations, and (sometimes) hotspots or clickpoints, then finally calls `handleEnterScriptEnded()` to allow player interaction.
 
@@ -42,13 +41,22 @@ ROOM_PLAYER_AUDIO = ["sam.0005", "sam.0006", "sam.0007", "sam.0010", "sam.0011",
 Finalizes setup after the entry sequence.  
 This is where you can start animations, play sounds, or enable hotspots.
 
-### `skipEnterScript()` - Used by the engine
+### `skipEnterScript()` - _Used by the engine_
 Runs when the player skips the entry script (for example, by pressing Escape).  
 It is also called automatically whenever you exit a room that's classified as a **menu**.  
-Use it to safely call `handleEnterScriptEnded()`.
+Use it to safely call `handleEnterScriptEnded()`.  
 
-### `cleanUpRoom()` - Used by the engine
-Runs automatically at the top of `addRoom()`.  
+See [Skipping a script](#4-skipping-a-script) to learn how to attach a Signal to `skipEnterScript()`  
+to trigger when the Skip action is performed.
+
+### `exit()` - Not used by the engine
+This function is defined by the programmer. The engine will never call this function.   
+In this template the function is called by a clickpoint to leave the room.  
+ 
+See [Exiting a room](#6-exiting-a-room) to see how the function works.
+
+### `cleanUpRoom()` - _Used by the engine_
+The engine runs this function automatically at the top of `addRoom()`.  
 Remove all old signals, actors, and animations to prevent memory leaks.
 
 
